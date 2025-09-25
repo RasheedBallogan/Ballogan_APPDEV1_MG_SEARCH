@@ -1,0 +1,12 @@
+<div class="container mt-4">
+  <div class="input-group">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search..."
+      [(ngModel)]="query"
+      (input)="onSearch()"
+    />
+    <button class="btn btn-primary" (click)="onSearch()">Search</button>
+  </div>
+</div>

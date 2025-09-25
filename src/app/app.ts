@@ -1,12 +1,17 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SearchBar } from './search-bar/search-bar';
+import { SearchResults } from './search-results/search-results';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [CommonModule, SearchBar, SearchResults],
+  template: `
+    <app-search-bar (search)="query = $event"></app-search-bar>
+    <app-search-results [query]="query"></app-search-results>
+  `
 })
-export class App {
-  protected readonly title = signal('APPDEV1_MG_SEARCH');
+export class AppComponent {
+  query: string = '';
 }
